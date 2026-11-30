@@ -35,6 +35,6 @@ enum SessionRegistry {
         func env(_ name: String) -> String? {
             (output.firstMatch(of: try! Regex(" \(name)=(\\S+)"))?.output[1].substring).map(String.init)
         }
-        return (env("TERM_PROGRAM"), .warp(env("WARP_FOCUS_URL")))
+        return (env("TERM_PROGRAM"), .warp(env("WARP_FOCUS_URL")) ?? .otty(env("OTTY_PANE_ID")))
     }
 }

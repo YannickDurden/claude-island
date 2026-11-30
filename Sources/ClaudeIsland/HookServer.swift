@@ -84,6 +84,12 @@ extension URL {
         value.flatMap(URL.init(string:)).flatMap { $0.scheme == "warp" ? $0 : nil }
     }
 
+    /// Otty exports a per-pane `OTTY_PANE_ID`, focusable through `otty://pane/<id>`.
+    static func otty(_ paneId: String?) -> URL? {
+        guard let paneId, paneId.wholeMatch(of: /[A-Za-z0-9_]{1,64}/) != nil else { return nil }
+        return URL(string: "otty://pane/\(paneId)")
+    }
+
     /// Claude Desktop sessions export `CLAUDE_CODE_HOST_SESSION_ID=local_…`.
     // ponytail: undocumented Desktop deep link, falls back to nothing if it changes.
     static func claudeDesktop(_ hostSessionId: String?) -> URL? {

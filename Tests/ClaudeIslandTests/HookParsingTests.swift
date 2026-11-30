@@ -43,6 +43,12 @@ struct HookParsingTests {
         #expect(none.focusURL == nil)
     }
 
+    @Test func buildsTheOttyPaneURL() {
+        #expect(URL.otty("1a2124363c5_2")?.absoluteString == "otty://pane/1a2124363c5_2")
+        #expect(URL.otty("") == nil)
+        #expect(URL.otty("x/../y") == nil)
+    }
+
     @Test func ignoresUnknownEventsAndBadJSON() {
         #expect(HookEvent(json: Data(#"{"hook_event_name":"PostCompact","session_id":"s1"}"#.utf8), headers: [:]) == nil)
         #expect(HookEvent(json: Data("pas du json".utf8), headers: [:]) == nil)

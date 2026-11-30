@@ -52,6 +52,7 @@ final class SessionStore {
             "WarpTerminal": "dev.warp.Warp-Stable",
             "ghostty": "com.mitchellh.ghostty",
             "Apple_Terminal": "com.apple.Terminal",
+            "otty": "io.appmakes.otty",
         ]
     }
 
@@ -172,6 +173,10 @@ final class SessionStore {
     func sync(with entries: [SessionRegistry.Entry]) {
         for entry in entries {
             if let i = sessions.firstIndex(where: { $0.id == entry.sessionId }) {
+                // Hooks only carry Warp's URL: read the process environment once for other panes (Otty).
+                if sessions[i].pid == nil, sessions[i].focusURL == nil {
+                    sessions[i].focusURL = SessionRegistry.terminal(of: entry.pid).focusURL
+                }
                 sessions[i].pid = entry.pid
                 continue
             }
