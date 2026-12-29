@@ -29,9 +29,9 @@ jq -s '.[0] as $s | .[1].hooks as $n | $s | .hooks = (reduce ($n | keys[]) as $k
   ~/.claude/settings.json hooks.json > /tmp/settings.json && mv /tmp/settings.json ~/.claude/settings.json
 ```
 
-- `SessionStart` passe par une commande `curl` : Claude Code n'accepte pas les hooks `http` pour cet événement.
+- Les hooks sont des commandes `curl … || true` : avec des hooks `http`, le CLI affiche une erreur à chaque événement quand l'app est fermée.
 - Les en-têtes transmettent `WARP_FOCUS_URL`, `TERM_PROGRAM` et `CLAUDE_CODE_HOST_SESSION_ID` pour retrouver le terminal ou la session Desktop.
-- App fermée : les hooks échouent sans bloquer, et Claude affiche ses demandes de permission dans le terminal comme d'habitude.
+- App fermée : les hooks ne disent rien, et Claude affiche ses demandes de permission dans le terminal comme d'habitude.
 
 ## Points fragiles
 

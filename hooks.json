@@ -6,7 +6,7 @@
           {
             "type": "command",
             "timeout": 5,
-            "command": "curl -s -m 2 -o /dev/null -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -15,19 +15,9 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 5,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -36,19 +26,9 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 5,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -58,19 +38,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 5,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -79,19 +49,9 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 5,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -100,19 +60,9 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 5,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -121,19 +71,9 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 5,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -143,19 +83,9 @@
         "matcher": "permission_prompt|idle_prompt|agent_needs_input|elicitation_dialog",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 5,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -165,19 +95,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 600,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 600 -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -187,19 +107,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 5,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
@@ -209,19 +119,9 @@
         "matcher": "*",
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:47821/hook",
+            "type": "command",
             "timeout": 5,
-            "headers": {
-              "X-Focus-Url": "$WARP_FOCUS_URL",
-              "X-Term-Program": "$TERM_PROGRAM",
-              "X-Desktop-Session": "$CLAUDE_CODE_HOST_SESSION_ID"
-            },
-            "allowedEnvVars": [
-              "WARP_FOCUS_URL",
-              "TERM_PROGRAM",
-              "CLAUDE_CODE_HOST_SESSION_ID"
-            ]
+            "command": "curl -s -m 2 -o /dev/null -H \"Expect:\" -H \"X-Focus-Url: $WARP_FOCUS_URL\" -H \"X-Term-Program: $TERM_PROGRAM\" -H \"X-Desktop-Session: $CLAUDE_CODE_HOST_SESSION_ID\" --data-binary @- http://127.0.0.1:47821/hook || true"
           }
         ]
       }
