@@ -49,6 +49,24 @@ struct HookParsingTests {
         #expect(URL.otty("x/../y") == nil)
     }
 
+    @MainActor
+    @Test func vscodeSessionsKeepTheirURL() throws {
+        let store = SessionStore()
+        store.sync(with: [.init(pid: getpid(), sessionId: "ab-12", cwd: "/tmp/api", status: nil, name: nil,
+                                hostSessionId: nil, entrypoint: "claude-vscode", updatedAt: nil)])
+        let json = Data(#"{"hook_event_name":"Stop","session_id":"ab-12"}"#.utf8)
+        store.handle(try #require(HookEvent(json: json, headers: ["x-focus-url": "warp://session/abc"])))
+        #expect(store.sessions.first?.focusURL?.absoluteString == "vscode://anthropic.claude-code/open?session=ab-12")
+        #expect(URL.vscode("x&prompt=y") == nil)
+    }
+
+    @Test func findsTheIDEFolderOfASession() {
+        let windows = [["/a"], ["/a/b"], ["/c", "/d"]]
+        #expect(SessionRegistry.folder(containing: "/a/b/src", windows: windows) == "/a/b")
+        #expect(SessionRegistry.folder(containing: "/ab", windows: windows) == nil)
+        #expect(SessionRegistry.folder(containing: "/c", windows: windows) == nil)
+    }
+
     @Test func ignoresUnknownEventsAndBadJSON() {
         #expect(HookEvent(json: Data(#"{"hook_event_name":"PostCompact","session_id":"s1"}"#.utf8), headers: [:]) == nil)
         #expect(HookEvent(json: Data("pas du json".utf8), headers: [:]) == nil)

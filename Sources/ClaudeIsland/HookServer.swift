@@ -90,6 +90,12 @@ extension URL {
         return URL(string: "otty://pane/\(paneId)")
     }
 
+    /// The VS Code extension opens a session through its URI handler.
+    static func vscode(_ sessionId: String) -> URL? {
+        guard sessionId.wholeMatch(of: /[A-Za-z0-9-]{1,64}/) != nil else { return nil }
+        return URL(string: "vscode://anthropic.claude-code/open?session=\(sessionId)")
+    }
+
     /// Claude Desktop sessions export `CLAUDE_CODE_HOST_SESSION_ID=local_…`.
     // ponytail: undocumented Desktop deep link, falls back to nothing if it changes.
     static func claudeDesktop(_ hostSessionId: String?) -> URL? {

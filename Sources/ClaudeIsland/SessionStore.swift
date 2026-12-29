@@ -30,22 +30,33 @@ final class SessionStore {
 
         var name: String { (cwd as NSString).lastPathComponent }
 
-        /// Warp panes and Claude Desktop sessions have a URL; other terminals only get their app activated.
+        /// Warp panes, Claude Desktop and VS Code sessions have a URL; other terminals only get their app activated.
         @MainActor
         func focusTerminal() {
             // A click in the non-activating panel leaves us inactive, and since macOS 14
             // only the active app may hand the foreground over to another one.
             NSApp.activate()
-            if let focusURL {
+            if let focusURL, focusURL.scheme == "vscode", let folder = SessionRegistry.ideFolder(containing: cwd),
+               let id = appBundleId, let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) {
+                // The extension opens the session in the active window: bring the right one forward first.
+                NSWorkspace.shared.open([URL(filePath: folder)], withApplicationAt: app,
+                                        configuration: NSWorkspace.OpenConfiguration()) { _, _ in
+                    NSWorkspace.shared.open(focusURL)
+                }
+            } else if let focusURL {
                 NSWorkspace.shared.open(focusURL)
             } else if let id = appBundleId, let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) {
                 NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
             }
         }
 
-        /// The app hosting the session: Claude Desktop or the terminal.
+        /// The app hosting the session: Claude Desktop, VS Code or the terminal.
         var appBundleId: String? {
-            focusURL?.scheme == "claude" ? "com.anthropic.claudefordesktop" : Self.terminalBundleIds[termProgram ?? ""]
+            switch focusURL?.scheme {
+            case "claude": "com.anthropic.claudefordesktop"
+            case "vscode": "com.microsoft.VSCode"
+            default: Self.terminalBundleIds[termProgram ?? ""]
+            }
         }
 
         private static let terminalBundleIds = [
@@ -172,7 +183,9 @@ final class SessionStore {
     /// Adds sessions that sent no hook yet (idle, or started before the app) and drops dead processes.
     func sync(with entries: [SessionRegistry.Entry]) {
         for entry in entries {
+            let vscodeURL = entry.entrypoint == "claude-vscode" ? URL.vscode(entry.sessionId) : nil
             if let i = sessions.firstIndex(where: { $0.id == entry.sessionId }) {
+                if let vscodeURL { sessions[i].focusURL = vscodeURL }
                 // Hooks only carry Warp's URL: read the process environment once for other panes (Otty).
                 if sessions[i].pid == nil, sessions[i].focusURL == nil {
                     sessions[i].focusURL = SessionRegistry.terminal(of: entry.pid).focusURL
@@ -185,7 +198,7 @@ final class SessionStore {
             session.status = entry.status == "busy" ? .working : .idle
             session.activity = entry.name ?? ""
             session.lastActivity = entry.updatedAt.map { Date(timeIntervalSince1970: $0 / 1000) } ?? .distantPast
-            if let url = URL.claudeDesktop(entry.hostSessionId) {
+            if let url = vscodeURL ?? .claudeDesktop(entry.hostSessionId) {
                 session.focusURL = url
             } else {
                 (session.termProgram, session.focusURL) = SessionRegistry.terminal(of: entry.pid)
@@ -236,7 +249,8 @@ final class SessionStore {
         }()
         sessions[i].lastActivity = .now
         if let t = e.termProgram { sessions[i].termProgram = t }
-        if let u = e.focusURL { sessions[i].focusURL = u }
+        // VS Code started from a terminal inherits its variables: the registry wins.
+        if let u = e.focusURL, sessions[i].focusURL?.scheme != "vscode" { sessions[i].focusURL = u }
         return i
     }
 }

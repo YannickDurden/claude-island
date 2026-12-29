@@ -1,6 +1,6 @@
 # Claude Island
 
-Suivi des sessions Claude Code dans le notch macOS : sessions et sous-agents en cours, permissions à approuver depuis l'island, questions de Claude, et clic pour revenir dans le terminal (Warp, Terminal, Ghostty) ou la session Claude Desktop.
+Suivi des sessions Claude Code dans le notch macOS : sessions et sous-agents en cours, permissions à approuver depuis l'island, questions de Claude, et clic pour revenir dans le terminal (Warp, Terminal, Ghostty), la session Claude Desktop ou celle de l'extension VS Code.
 
 Tout reste local : l'app reçoit les hooks de Claude Code sur `127.0.0.1:47821`, sans dépendance externe.
 
@@ -35,7 +35,8 @@ jq -s '.[0] as $s | .[1].hooks as $n | $s | .hooks = (reduce ($n | keys[]) as $k
 
 ## Points fragiles
 
-Deux mécanismes non documentés par Anthropic, qui peuvent changer avec une mise à jour :
+Des mécanismes non documentés par Anthropic, qui peuvent changer avec une mise à jour :
 
 - le registre `~/.claude/sessions/<pid>.json`, lu toutes les 5 s pour afficher les sessions qui n'ont encore envoyé aucun hook ;
-- le lien `claude://code/continue?session=local_…`, utilisé pour ouvrir une session Claude Desktop.
+- le lien `claude://code/continue?session=local_…`, utilisé pour ouvrir une session Claude Desktop ;
+- les fichiers `~/.claude/ide/*.lock`, lus au clic pour ramener la bonne fenêtre VS Code. Un workspace multi-dossiers n'est pas ciblé : la session s'ouvre alors dans la dernière fenêtre active.
